@@ -19,11 +19,11 @@ DB_FILE = "database.json"
 
 
 def load_database():
-    # Carrega o banco de dados do arquivo
+    # Carrega o JSON do arquivo
     if os.path.exists(DB_FILE):
         with open(DB_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
-    # Se o arquivo não existe ainda, começa com os dados padrão
+    # Se o arquivo não existe, começa com os dados padrão
     return {
         "1": {"name": "Joca da Silva", "contact": "(21) 998877665", "status": "ON"},
         "120": {"name": "Mariana Sirilampo", "contact": "mariana@sirilampo.com.br", "status": "ON"}
@@ -31,51 +31,44 @@ def load_database():
 
 
 def save_database():
-    # Salva o banco de dados atual no arquivo
+    # Salva o JSON atual no arquivo
     with open(DB_FILE, "w", encoding="utf-8") as f:
         json.dump(database, f, indent=4, ensure_ascii=False)
 
 
-# Banco de dados em memória (dict), agora carregado do arquivo
+# JSON em memória (dict), agora carregado do arquivo
 database = load_database()
 
 
 def cls():
-    # Limpa a tela
     if os.name == "nt":
-        # Se o sistema é Windows
+        # Windows
         subprocess.run("cls", shell=True)
     else:
-        # Outros sistemas como Linux e MacOS
+        # Linux e Mac
         subprocess.run("clear", shell=True)
 
 
 def new_contact():
     # Cadastra novo contato
-    # Limpa a tela
     cls()
-
     # Cabeçalho
     print("[ AGENDA FURRECA - NOVO CONTATO ]")
     print("\nDigite os dados do contato:\n")
 
-    # Recebe os dados do usuário
-
-    # Recebe e valida o "name"
     while True:
         name = input(" • Nome: ")
         if name.strip() != "":
             break
         print("-----", "Digite um nome válido!", "-----")
 
-    # Recebe e valida o "contact"
     while True:
         contact = input(" • Contato: ")
         if contact.strip() != "":
             break
         print("-----", "Digite um contato válido!", "-----")
 
-    # Gera o ID aleatório e não repetido
+    # Gera o ID "aleatório"
     while True:
         key = str(random.randint(1, 1000))
         if key not in database:
@@ -84,7 +77,7 @@ def new_contact():
     # Salva o novo cadastro no formato "dict"
     database[key] = dict(name=name, contact=contact, status="ON")
 
-    # NOVO: grava a mudança no arquivo
+    # grava a mudança no arquivo
     save_database()
 
     # Confirmação
@@ -106,7 +99,7 @@ def list_contacts():
     print(len(database), "usuários encontrados!")
     print()
 
-    # Loop para iterar os registros usando o método `dict.items()`
+    # Loop para iterar os registros usando o método dict
     for key, value in database.items():
         # Formata a saída
         print("ID:", key)
@@ -156,7 +149,7 @@ def edit_contact():
     status_atual = database[key].get("status", "ON")
     database[key] = dict(name=name, contact=contact, status=status_atual)
 
-    # NOVO: grava a mudança no arquivo
+    # grava a mudança no arquivo
     save_database()
 
     print()
@@ -185,7 +178,7 @@ def delete_contact():
     option = input("Tem certeza que deseja apagar [S/N]? ")
     if option.upper() == "S":
         del database[key]
-        # NOVO: grava a mudança no arquivo
+        # grava a mudança no arquivo
         save_database()
         print("Contato apagado!")
     else:
