@@ -101,13 +101,11 @@ def list_contacts():
 
     # Loop para iterar os registros usando o método dict
     for key, value in database.items():
-        # Formata a saída
         print("ID:", key)
         print(" • Nome:", value['name'])
         print(" • Contato:", value['contact'])
         print()
 
-    # Confirma e chama o menu principal
     input("Tecle [Enter] para continuar")
     main()
 
