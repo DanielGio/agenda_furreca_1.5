@@ -1,8 +1,8 @@
 ############################################
-# 2026.08.10.Funcoes\agenda_furreca.py     #
-# AGENDA FURRECA.PY                        #
-# Versão 2026.08.14 - Com persistência      #
-# By Luferat - https://github.xonm/Luferat #
+# 2026.08.10.Funcoes\agenda.py             #
+# AGENDA .PY                               #
+# Versão 2026.08.14 - Com persistência     #
+# By Daniel - https://github.com/DanielGio #
 ############################################
 
 # Importa "subprocess" e "os" que permitem executar comandos do sistema
